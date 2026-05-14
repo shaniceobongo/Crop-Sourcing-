@@ -1,0 +1,567 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Tupande · Crop Sourcing Org Structure · Shanice</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    font-family: 'Segoe UI', Calibri, sans-serif;
+    background: #f4f8f6;
+    color: #1a1a1a;
+  }
+
+  @media print {
+    @page { size: A3 landscape; margin: 10mm; }
+    .nav { display: none; }
+    .option-section { page-break-after: always; padding: 16px; }
+    body { background: #fff; }
+  }
+
+  /* ── Nav ── */
+  .nav {
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    background: #1f5c4c;
+    display: flex;
+    align-items: center;
+    gap: 0;
+    padding: 0 20px;
+    box-shadow: 0 2px 12px rgba(0,0,0,.2);
+    min-height: 52px;
+  }
+
+  .nav-logo {
+    flex-shrink: 0;
+    margin-right: 12px;
+    display: flex;
+    align-items: center;
+  }
+
+  .nav-brand-wrap {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    padding: 10px 20px 10px 0;
+    border-right: 1px solid #2b7f68;
+    margin-right: 16px;
+  }
+
+  .nav-brand-main {
+    color: #ffffff;
+    font-size: 13px;
+    font-weight: 700;
+    letter-spacing: .12em;
+    line-height: 1;
+  }
+
+  .nav-brand-sub {
+    color: #8ecfbb;
+    font-size: 9px;
+    letter-spacing: .04em;
+    margin-top: 3px;
+  }
+
+  .nav-divider {
+    width: 1px;
+    height: 0;
+  }
+
+  .nav-right {
+    margin-left: auto;
+    display: flex;
+    align-items: center;
+    gap: 16px;
+  }
+
+  .nav-author {
+    color: #8ecfbb;
+    font-size: 10px;
+    letter-spacing: .03em;
+    white-space: nowrap;
+    font-style: italic;
+  }
+
+  .nav-tab {
+    background: none;
+    border: none;
+    color: #b8d9cb;
+    font-family: inherit;
+    font-size: 12px;
+    padding: 14px 20px;
+    cursor: pointer;
+    border-bottom: 3px solid transparent;
+    transition: all .15s;
+    white-space: nowrap;
+  }
+
+  .nav-tab:hover { color: #fff; background: rgba(255,255,255,.06); }
+  .nav-tab.active { color: #fff; border-bottom-color: #fff; font-weight: 700; }
+  .nav-tab.rec { color: #ffd580; }
+  .nav-tab.rec.active { border-bottom-color: #ffd580; }
+
+  .nav-print {
+    margin-left: auto;
+    background: #2b7f68;
+    color: #fff;
+    border: none;
+    font-family: inherit;
+    font-size: 11px;
+    padding: 7px 16px;
+    cursor: pointer;
+    letter-spacing: .03em;
+  }
+
+  /* ── Option sections ── */
+  .option-section {
+    display: none;
+    padding: 36px 32px 56px;
+    min-height: calc(100vh - 48px);
+    background: #fff;
+  }
+
+  .option-section.active { display: block; }
+
+  /* ── Header ── */
+  .opt-header { margin-bottom: 28px; padding-bottom: 16px; border-bottom: 2px solid #2b7f68; }
+  .opt-title { font-size: 20px; font-weight: 700; color: #1f5c4c; margin-bottom: 4px; }
+  .opt-title.rec { color: #2b7f68; }
+  .rec-badge {
+    display: inline-block;
+    background: #2b7f68;
+    color: #fff;
+    font-size: 9px;
+    font-weight: 700;
+    padding: 2px 9px;
+    border-radius: 12px;
+    vertical-align: middle;
+    margin-left: 10px;
+    letter-spacing: .05em;
+  }
+  .opt-sub { font-size: 10px; color: #999; font-style: italic; }
+
+  /* ── Root node ── */
+  .root {
+    background: #2b7f68;
+    color: #fff;
+    font-weight: 700;
+    font-size: 13px;
+    text-align: center;
+    padding: 13px 20px;
+    letter-spacing: .02em;
+  }
+
+  /* ── Connectors ── */
+  .trunk { width: 1px; height: 18px; background: #bbb; margin: 0 auto; }
+  .hbar  { height: 1px; background: #bbb; }
+  .vline { width: 1px; height: 12px; background: #bbb; margin: 0 auto; }
+  .drop  { width: 1px; height: 18px; background: #bbb; }
+
+  /* ── Column layout ── */
+  .columns { display: flex; gap: 0; align-items: flex-start; }
+
+  .col {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 0 5px;
+    min-width: 0;
+  }
+
+  .col-narrow { flex: 0 0 120px; }
+
+  /* ── Boxes ── */
+  .box {
+    width: 100%;
+    padding: 8px 9px;
+    font-size: 10px;
+    text-align: center;
+    line-height: 1.4;
+  }
+
+  .b-sa   { background: #e6f2ed; color: #1f5c4c; font-weight: 700; font-size: 10.5px; border-left: 3px solid #2b7f68; }
+  .b-sa-new { background: #1f5c4c; color: #fff; font-weight: 700; font-size: 10px; border-left: 3px solid #c87533; }
+  .b-sa-ss  { background: #e8f4ef; color: #1f5c4c; font-weight: 700; font-size: 10px; border-left: 3px solid #4a9d84; }
+  .b-spec   { background: #f4faf7; color: #444; font-size: 9.5px; }
+  .b-coord  { background: #f4faf7; color: #444; font-size: 9.5px; }
+  .b-coord-new { background: #f4faf7; color: #c87533; font-size: 9.5px; }
+  .b-field  { background: #f8fbfa; color: #666; font-size: 9px; }
+  .b-ta     { background: #f0f7f4; color: #2b7f68; font-size: 9px; font-style: italic; }
+  .b-note   { background: #f8fbfa; color: #999; font-size: 8.5px; font-style: italic; }
+  .b-ic     { background: #fff8f2; color: #c87533; font-size: 9px; }
+
+  /* ── Row of side-by-side boxes ── */
+  .row { display: flex; gap: 4px; width: 100%; }
+  .row .box { flex: 1; }
+
+  /* ── Footer ── */
+  .footer {
+    margin-top: 24px;
+    padding-top: 12px;
+    border-top: 1px solid #e8e8e8;
+    display: grid;
+    grid-template-columns: 85px 1fr;
+    gap: 3px 12px;
+    font-size: 9.5px;
+    color: #666;
+  }
+  .footer .lbl { font-weight: 700; color: #1f5c4c; }
+</style>
+</head>
+<body>
+
+<!-- Nav -->
+<nav class="nav">
+  <div class="nav-logo">
+    <svg width="28" height="28" viewBox="0 0 28 28" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <circle cx="14" cy="14" r="14" fill="#2b7f68"/>
+      <path d="M14 6 C14 6 8 11 8 16 C8 20 11 22 14 22 C17 22 20 20 20 16 C20 11 14 6 14 6Z" fill="#e6f2ed"/>
+      <path d="M14 10 C14 10 10 14 10 17 C10 19.5 12 21 14 21 C16 21 18 19.5 18 17 C18 14 14 10 14 10Z" fill="#2b7f68"/>
+      <path d="M14 6 L14 22" stroke="#b8d9cb" stroke-width="1" stroke-dasharray="2 2"/>
+    </svg>
+  </div>
+  <div class="nav-brand-wrap">
+    <div class="nav-brand-main">TUPANDE</div>
+    <div class="nav-brand-sub">Crop Sourcing · Org Structure Options</div>
+  </div>
+  <div class="nav-divider"></div>
+  <button class="nav-tab active" onclick="show(1, this)">Option 1 — Channel</button>
+  <button class="nav-tab" onclick="show(2, this)">Option 2 — VC Led</button>
+  <button class="nav-tab rec" onclick="show(3, this)">Option 3 — Hybrid ★</button>
+  <div class="nav-right">
+    <div class="nav-author">Shanice · Crop Sourcing</div>
+    <button class="nav-print" onclick="window.print()">⬇ Print / PDF</button>
+  </div>
+</nav>
+
+
+<!-- ══════════════════════════════════════════════════════════════════
+     OPTION 1 — FIVE-CHANNEL MODEL
+══════════════════════════════════════════════════════════════════ -->
+<section class="option-section active" id="opt1">
+  <div class="opt-header">
+    <div class="opt-title">Option 1 — Channel Structure</div>
+    <div class="opt-sub">Five dedicated operating channels · each led by a Sr/Associate · Crop Sourcing Lead → Director, Asili · 11 May 2026</div>
+  </div>
+
+  <div class="root">Crop Sourcing Lead</div>
+  <div class="trunk"></div>
+  <div class="hbar"></div>
+
+  <div class="columns">
+
+    <!-- Outsourced Supply -->
+    <div class="col">
+      <div class="drop"></div>
+      <div class="box b-sa">Sr/Associate<br>Outsourced Supply</div>
+      <div class="vline"></div>
+      <div class="box b-spec">Specialist<br>Outsourced Supply</div>
+    </div>
+
+    <!-- Farmer Aggregation -->
+    <div class="col">
+      <div class="drop"></div>
+      <div class="box b-sa">Sr/Associate<br>Farmer Aggregation</div>
+      <div class="vline"></div>
+      <div class="box b-spec">Specialist<br>Farmer Aggregation</div>
+      <div class="vline"></div>
+      <div class="box b-coord">Coordinator, Farmer Agg<br>(Mt Kenya)</div>
+      <div class="vline"></div>
+      <div class="row">
+        <div class="box b-field">E&amp;A Officers (28)<br>+ Supers (6)</div>
+        <div class="box b-field">Roaming Supers (16)<br>National</div>
+      </div>
+    </div>
+
+    <!-- Macadamia & Cashew -->
+    <div class="col">
+      <div class="drop"></div>
+      <div class="box b-sa">Sr/Associate<br>Macadamia &amp; Cashew</div>
+      <div class="vline"></div>
+      <div class="box b-spec">Specialist<br>Mac Aggregation</div>
+      <div class="vline"></div>
+      <div class="row">
+        <div class="box b-coord" style="flex:2">Mac Coords (×2)<br>+ Supers (×6)<br>Mt Kenya</div>
+        <div class="box b-coord-new">Cashew<br>Coord ★<br>Coast</div>
+      </div>
+      <div class="vline"></div>
+      <div class="row">
+        <div class="box b-field" style="flex:2">Mac BC Officers (50)<br>Mt Kenya</div>
+        <div class="box b-field">Cashew<br>BC ICs (×2)<br>Coast</div>
+      </div>
+    </div>
+
+    <!-- HVC Aggregation -->
+    <div class="col" style="flex:1.6">
+      <div class="drop"></div>
+      <div class="box b-sa-new">Sr/Associate, HVC Aggregation &nbsp;★ new hire</div>
+      <div class="vline"></div>
+      <div class="row">
+        <div class="box b-coord-new">Coord<br>Chili ★<br>Mt Kenya</div>
+        <div class="box b-coord-new">Coord<br>Groundnut ★<br>Lower W</div>
+        <div class="box b-coord-new">Coord<br>Chia ★<br>Upper W</div>
+        <div class="box b-coord-new">Coord<br>Soybean ★<br>Lower W</div>
+        <div class="box b-coord-new">Coord<br>Sunflower ★<br>Upper W</div>
+      </div>
+      <div class="vline"></div>
+      <div class="box b-ta">Tupande Agents (400–600) &nbsp;·&nbsp; HVC LR26/SR26 trial &nbsp;·&nbsp; No new officer hires</div>
+    </div>
+
+    <!-- Shared Services -->
+    <div class="col col-narrow">
+      <div class="drop"></div>
+      <div class="box b-sa-ss">Coord<br>Shared Services<br>★ new hire</div>
+      <div style="height:8px"></div>
+      <div class="box b-note">Price letter · QC specs<br>Transport · Weight variance<br>All channels · HQ</div>
+    </div>
+
+  </div>
+
+  <div class="footer">
+    <span class="lbl">Casuals</span><span>Harvesting Casuals (seasonal)</span>
+    <span class="lbl">Workstream</span><span>Crop Sourcing</span>
+    <span class="lbl">Portfolio</span><span>Outsourced Supply · Farmer Aggregation · Macadamia &amp; Cashew · HVC Aggregation · Shared Services</span>
+  </div>
+</section>
+
+
+<!-- ══════════════════════════════════════════════════════════════════
+     OPTION 2 — VALUE CHAIN LED
+══════════════════════════════════════════════════════════════════ -->
+<section class="option-section" id="opt2">
+  <div class="opt-header">
+    <div class="opt-title">Option 2 — Value Chain Led Structure</div>
+    <div class="opt-sub">Existing VCs each absorb the HVC crops closest to their operating model · 11 May 2026</div>
+  </div>
+
+  <div class="root">Crop Sourcing Lead</div>
+  <div class="trunk"></div>
+  <div class="hbar"></div>
+
+  <div class="columns">
+
+    <!-- Avo + Soy + Sun -->
+    <div class="col">
+      <div class="drop"></div>
+      <div class="box b-sa">Sr/Associate, Avocado<br>+ Soybean + Sunflower</div>
+      <div class="vline"></div>
+      <div class="row">
+        <div class="box b-spec">Outsourced Supply<br>Specialist</div>
+        <div class="box b-spec">Farmer Agg<br>Specialist</div>
+      </div>
+      <div class="vline"></div>
+      <div class="box b-coord">Coordinator, Farmer Agg</div>
+      <div class="vline"></div>
+      <div class="row">
+        <div class="box b-coord-new">Coord Soybean ★<br>Lower Western</div>
+        <div class="box b-coord-new">Coord Sunflower ★<br>Upper Western</div>
+        <div class="box b-field">E&amp;A Officers (28)<br>+ Supers + Roaming</div>
+      </div>
+      <div class="vline"></div>
+      <div class="box b-ta">TAs · Soybean + Sunflower trial</div>
+    </div>
+
+    <!-- Mac + Cashew + Gnut -->
+    <div class="col">
+      <div class="drop"></div>
+      <div class="box b-sa">Sr/Associate, Macadamia<br>+ Cashew + Groundnut</div>
+      <div class="vline"></div>
+      <div class="row">
+        <div class="box b-spec">Mac Specialist</div>
+        <div class="box b-spec">Cashew Specialist</div>
+      </div>
+      <div class="vline"></div>
+      <div class="row">
+        <div class="box b-coord" style="flex:2">Mac Coords (×2)<br>+ Supers (×6)</div>
+        <div class="box b-coord-new">Cashew<br>Coord ★<br>Coast</div>
+        <div class="box b-coord-new">Coord<br>Groundnut ★<br>Lower W</div>
+      </div>
+      <div class="vline"></div>
+      <div class="row">
+        <div class="box b-field" style="flex:2">Mac BC Officers (50)<br>Mt Kenya</div>
+        <div class="box b-field">Cashew BC ICs (×2)<br>Coast</div>
+      </div>
+      <div class="vline"></div>
+      <div class="box b-ta">TAs · Groundnut trial</div>
+    </div>
+
+    <!-- DF + Chili + Chia -->
+    <div class="col">
+      <div class="drop"></div>
+      <div class="box b-sa">Sr/Associate, Dried Fruit<br>+ Chili + Chia</div>
+      <div class="vline"></div>
+      <div class="row">
+        <div class="box b-spec">Outsourced Supply<br>Specialist</div>
+        <div class="box b-spec">Farmer Agg<br>Specialist</div>
+      </div>
+      <div class="vline"></div>
+      <div class="row">
+        <div class="box b-coord">Coord Eastern<br>&amp; Coastal ★</div>
+        <div class="box b-coord">Coord<br>Central ★</div>
+        <div class="box b-coord-new">Coord<br>Chili ★<br>Mt Kenya</div>
+        <div class="box b-coord-new">Coord<br>Chia ★<br>Upper W</div>
+      </div>
+      <div class="vline"></div>
+      <div class="box b-ic">Fixed-term ICs (3–5) &nbsp;·&nbsp; DF + Chili field aggregation</div>
+      <div class="vline"></div>
+      <div class="box b-ta">TAs · Chili + Chia trial</div>
+    </div>
+
+    <!-- Shared Services -->
+    <div class="col col-narrow">
+      <div class="drop"></div>
+      <div class="box b-sa-ss">Coord<br>Shared Services<br>★ new hire</div>
+      <div style="height:8px"></div>
+      <div class="box b-note">Price letter · QC specs<br>Transport · Variance<br>All VCs · HQ</div>
+    </div>
+
+  </div>
+
+  <div class="footer">
+    <span class="lbl">Casuals</span><span>Harvesting Casuals (seasonal)</span>
+    <span class="lbl">Workstream</span><span>Crop Sourcing</span>
+    <span class="lbl">Portfolio</span><span>Avocado (+Soy+Sun) · Macadamia (+Cashew+Gnut) · Dried Fruit (+Chili+Chia) · Shared Services</span>
+  </div>
+</section>
+
+
+<!-- ══════════════════════════════════════════════════════════════════
+     OPTION 3 — HYBRID ★ RECOMMENDED
+══════════════════════════════════════════════════════════════════ -->
+<section class="option-section" id="opt3">
+  <div class="opt-header">
+    <div class="opt-title rec">
+      Option 3 — Hybrid Structure
+      <span class="rec-badge">★ RECOMMENDED</span>
+    </div>
+    <div class="opt-sub">Avo+Sunflower &nbsp;·&nbsp; Mac+Cashew &nbsp;·&nbsp; DF+Chili &nbsp;·&nbsp; HVC Sr/Associate: Groundnut+Chia+Soybean &nbsp;·&nbsp; Shared Services &nbsp;·&nbsp; 11 May 2026</div>
+  </div>
+
+  <div class="root">Crop Sourcing Lead</div>
+  <div class="trunk"></div>
+  <div class="hbar"></div>
+
+  <div class="columns">
+
+    <!-- Avo + Sunflower -->
+    <div class="col">
+      <div class="drop"></div>
+      <div class="box b-sa">Sr/Associate<br>Avocado + Sunflower</div>
+      <div class="vline"></div>
+      <div class="row">
+        <div class="box b-spec">Outsourced Supply<br>Specialist</div>
+        <div class="box b-spec">Farmer Agg<br>Specialist</div>
+      </div>
+      <div class="vline"></div>
+      <div class="box b-coord">Coordinator, Farmer Agg<br>(Mt Kenya)</div>
+      <div class="vline"></div>
+      <div class="box b-coord-new">Coord Sunflower ★<br>Upper Western + Rift</div>
+      <div class="vline"></div>
+      <div class="box b-field">E&amp;A Officers (28) + Supervisors (6)<br>+ Roaming Supervisors (16)</div>
+      <div class="vline"></div>
+      <div class="box b-ta">TAs · Sunflower trial</div>
+    </div>
+
+    <!-- Mac + Cashew -->
+    <div class="col">
+      <div class="drop"></div>
+      <div class="box b-sa">Sr/Associate<br>Macadamia + Cashew</div>
+      <div class="vline"></div>
+      <div class="row">
+        <div class="box b-spec">Mac<br>Specialist</div>
+        <div class="box b-spec">Cashew<br>Specialist</div>
+      </div>
+      <div class="vline"></div>
+      <div class="row">
+        <div class="box b-coord" style="flex:2">Mac Coords (×2)<br>+ Supers (×6)<br>Mt Kenya</div>
+        <div class="box b-coord-new">Cashew<br>Coord ★<br>Coast</div>
+      </div>
+      <div class="vline"></div>
+      <div class="row">
+        <div class="box b-field" style="flex:2">Mac BC Officers (50)<br>Mt Kenya</div>
+        <div class="box b-field">Cashew BC ICs (×2)<br>Coast</div>
+      </div>
+    </div>
+
+    <!-- DF + Chili -->
+    <div class="col">
+      <div class="drop"></div>
+      <div class="box b-sa">Sr/Associate<br>Dried Fruit + Chili</div>
+      <div class="vline"></div>
+      <div class="row">
+        <div class="box b-spec">Outsourced Supply Spec<br>(incl. Chili scope)</div>
+        <div class="box b-spec">Farmer Agg<br>Specialist</div>
+      </div>
+      <div class="vline"></div>
+      <div class="row">
+        <div class="box b-coord">Coord Eastern<br>&amp; Coastal ★</div>
+        <div class="box b-coord">Coord<br>Central ★</div>
+        <div class="box b-coord-new">Coord<br>Chili ★<br>Mt Kenya</div>
+      </div>
+      <div class="vline"></div>
+      <div class="box b-ic">Fixed-term ICs (3–5) &nbsp;·&nbsp; DF + Chili field aggregation</div>
+      <div class="vline"></div>
+      <div class="box b-ta">TAs · Chili trial</div>
+    </div>
+
+    <!-- HVC Sr/Associate -->
+    <div class="col" style="flex:1.4">
+      <div class="drop"></div>
+      <div class="box b-sa-new">Sr/Associate, HVC Aggregation &nbsp;★ new hire<br>Groundnut · Chia · Soybean<br>(owns Farmer Agg + Outsourced Supply)</div>
+      <div class="vline"></div>
+      <div class="box b-note">No separate specialists during trial<br>Sr/Associate runs both functions</div>
+      <div class="vline"></div>
+      <div class="row">
+        <div class="box b-coord-new">Coord<br>Groundnut ★<br>Lower Western</div>
+        <div class="box b-coord-new">Coord<br>Chia ★<br>Upper Western</div>
+        <div class="box b-coord-new">Coord<br>Soybean ★<br>Lower W + Rift</div>
+      </div>
+      <div class="vline"></div>
+      <div class="box b-ta">Tupande Agents (400–600) &nbsp;·&nbsp; LR26/SR26 trial &nbsp;·&nbsp; No new officer hires</div>
+    </div>
+
+    <!-- Shared Services -->
+    <div class="col col-narrow">
+      <div class="drop"></div>
+      <div class="box b-sa-ss">Coord<br>Shared Services<br>★ new hire</div>
+      <div style="height:8px"></div>
+      <div class="box b-note">Price letter · QC specs<br>Transport · Variance<br>All VCs · HQ</div>
+    </div>
+
+  </div>
+
+  <div class="footer">
+    <span class="lbl">Casuals</span><span>Harvesting Casuals (seasonal)</span>
+    <span class="lbl">Workstream</span><span>Crop Sourcing &nbsp;★&nbsp; Recommended Design</span>
+    <span class="lbl">Portfolio</span><span>Avo+Sunflower · Mac+Cashew · DF+Chili · HVC Sr/Associate (Groundnut+Chia+Soybean) · Shared Services</span>
+  </div>
+</section>
+
+
+<script>
+  function show(n, btn) {
+    document.querySelectorAll('.option-section').forEach(s => s.classList.remove('active'));
+    document.querySelectorAll('.nav-tab').forEach(t => t.classList.remove('active'));
+    document.getElementById('opt' + n).classList.add('active');
+    btn.classList.add('active');
+  }
+</script>
+
+
+<div style="margin-top:48px;padding:20px 32px;background:#1f5c4c;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:12px">
+  <div style="display:flex;align-items:center;gap:12px">
+    <svg width="22" height="22" viewBox="0 0 28 28" fill="none"><circle cx="14" cy="14" r="14" fill="#2b7f68"/><path d="M14 6 C14 6 8 11 8 16 C8 20 11 22 14 22 C17 22 20 20 20 16 C20 11 14 6 14 6Z" fill="#e6f2ed"/><path d="M14 10 C14 10 10 14 10 17 C10 19.5 12 21 14 21 C16 21 18 19.5 18 17 C18 14 14 10 14 10Z" fill="#2b7f68"/></svg>
+    <span style="color:#fff;font-family:'Segoe UI',Calibri,sans-serif;font-size:13px;font-weight:700;letter-spacing:.08em">TUPANDE</span>
+    <span style="color:#8ecfbb;font-family:'Segoe UI',Calibri,sans-serif;font-size:10px">Crop Sourcing Department</span>
+  </div>
+  <div style="color:#8ecfbb;font-family:'Segoe UI',Calibri,sans-serif;font-size:10px;text-align:right">
+    Prepared by <span style="color:#fff;font-weight:600">Shanice</span> &nbsp;·&nbsp; Crop Sourcing &nbsp;·&nbsp; 11 May 2026 &nbsp;·&nbsp; Confidential
+  </div>
+</div>
+
+</body>
+</html>
